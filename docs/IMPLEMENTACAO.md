@@ -2,7 +2,7 @@
 
 ## Estado
 
-A demonstração local usa apenas dados fictícios e não os envia para a rede. A interface de família partilhada implementa login Google, criação e seleção de família, convites de uma utilização, crianças, comportamentos, recompensas por uma ou mais crianças, movimentos, resgates e correções. Permite editar crianças, comportamentos e recompensas. A sincronização ocorre ao carregar a família, após operações e ao tocar em **Atualizar dados**; não existe sincronização em tempo real ou offline.
+A aplicação inicia com autenticação e seleção ou criação de família. A interface de família partilhada implementa login Google, criação e seleção de família, convites de uma utilização, crianças, comportamentos, recompensas por uma ou mais crianças, movimentos, resgates e correções. Permite editar crianças, comportamentos e recompensas. A sincronização ocorre ao carregar a família, após operações e ao tocar em **Atualizar dados**; não existe sincronização em tempo real ou offline.
 
 A aplicação inclui o fluxo OAuth Google: o primeiro acesso cria a conta Supabase e os seguintes iniciam sessão com a mesma conta. O botão de entrada serve para ambos; não é necessária uma palavra-passe separada. O funcionamento no APK depende de configurar as contas Google Cloud e Supabase indicadas abaixo e de compilar a app com o URL e a chave pública do projeto.
 
@@ -12,7 +12,7 @@ Foi criado o projeto Supabase `reward-app-dev` no plano Free, em Central EU (Fra
 
 A API foi importada e publicada no Vercel Hobby em `https://reward-app-flax.vercel.app`; `/api/health` responde HTTP 200. O endpoint indica apenas se existem as variáveis `SUPABASE_URL` e `SUPABASE_ANON_KEY`; não testa a ligação à base de dados. O URL do Supabase está definido em `SUPABASE_URL` no Vercel e como `EXPO_PUBLIC_SUPABASE_URL` em GitHub Actions e Expo `preview`; o URL da API está definido como `EXPO_PUBLIC_API_URL` em GitHub Actions e Expo `preview`. Falta a chave pública `anon`/`publishable` nas variáveis `SUPABASE_ANON_KEY` (Vercel), `EXPO_PUBLIC_SUPABASE_ANON_KEY` (GitHub e Expo), assim como configurar o cliente OAuth Google. Depois de preencher estas variáveis, é necessário voltar a publicar OTA e fazer novo deploy da API para que os valores tenham efeito.
 
-A camada de família partilhada e a API ainda não foram validadas num projeto Supabase/Vercel real nem num APK instalado. Os testes locais usam um PostgreSQL isolado e um esquema Auth simulado: verificam isolamento, convites, idempotência, saldo, permissões e resgates concorrentes, mas não substituem testes com Supabase, Google, Vercel e dispositivos reais. Não utilizar dados pessoais antes de completar as validações abaixo e rever a segurança. As credenciais Google e os parâmetros de projeto Supabase continuam dependentes da configuração nas contas correspondentes.
+O login Google foi validado num APK Android instalado, incluindo recuperação da sessão. Os restantes fluxos de família partilhada e da API ainda requerem validação de ponta a ponta no ambiente configurado. Os testes locais usam um PostgreSQL isolado e um esquema Auth simulado: verificam isolamento, convites, idempotência, saldo, permissões e resgates concorrentes, mas não substituem testes com Supabase, Google, Vercel e dispositivos reais. Não utilizar dados pessoais antes de completar as validações abaixo e rever a segurança. As credenciais Google e os parâmetros de projeto Supabase continuam dependentes da configuração nas contas correspondentes.
 
 ## Regras confirmadas e hipóteses
 
@@ -54,7 +54,7 @@ Para preparar a OTA antes da primeira instalação que pretendes manter:
 
 OTA pode atualizar JavaScript e assets compatíveis com o código nativo já instalado. Não instala bibliotecas nativas, não altera permissões ou o esquema Android, não muda configuração nativa de login e não substitui a assinatura Android. Para essas mudanças, incrementa `expo.version` em `app.json`, compila e assina outro APK com a mesma keystore, e instala-o por cima da app existente. A política `runtimeVersion: appVersion` separa essas versões nativas de forma a evitar enviar um update de runtime incompatível. O workflow recusa publicar OTA quando deteta configuração/dependências nativas alteradas sem incremento de versão. O APK local de ensaio foi criado sem UUID EAS, por isso tem OTA desativada; para testar OTA, é necessário instalar o APK da pipeline depois de configurar a conta e a keystore.
 
-O canal `preview` foi escolhido para ensaios. Não publicar dados reais nem assumir que a conta EAS, os limites gratuitos, armazenamento de artefactos ou a distribuição são gratuitos para sempre. O workflow OTA ainda não foi executado: requer a conta EAS, `EXPO_TOKEN` e o UUID acima.
+O canal `preview` foi escolhido para ensaios. Não assumir que a conta EAS, os limites gratuitos, armazenamento de artefactos ou a distribuição são gratuitos para sempre. O workflow OTA ainda não foi executado: requer a conta EAS, `EXPO_TOKEN` e o UUID acima.
 
 ## 4. Validar antes de dados reais
 

@@ -19,7 +19,7 @@ export function suggestedReward(state: State, child: Child): Reward | undefined 
 }
 export function record(state: State, childId: string, description: string, points: number): State {
   if (!state.children.some(c => c.id === childId)) throw new Error('Criança não encontrada.');
-  return { ...state, children: state.children.map(c => c.id === childId ? { ...c, balance: changeBalance(c.balance, points) } : c), history: [{ id: `${Date.now()}-${Math.random()}`, childId, description, points, actor: 'Adulto de demonstração', date: new Date().toISOString() }, ...state.history] };
+  return { ...state, children: state.children.map(c => c.id === childId ? { ...c, balance: changeBalance(c.balance, points) } : c), history: [{ id: `${Date.now()}-${Math.random()}`, childId, description, points, actor: 'Adulto', date: new Date().toISOString() }, ...state.history] };
 }
 export function correctEntry(state: State, entryId: string): State {
   const entry = state.history.find(e => e.id === entryId);
@@ -34,9 +34,3 @@ export function redeemFor(state: State, childId: string, rewardId: string): Stat
   redeem(child.balance, reward.cost);
   return record(state, childId, `Resgate: ${reward.name}`, -reward.cost);
 }
-export const demo: State = {
- children: [{id:'1',name:'Criança exemplo',avatar:'🦊',balance:75}],
- behaviours: [{id:'1',name:'Leu durante 20 minutos',points:5,icon:'📚'},{id:'2',name:'Arrumou o quarto',points:10,icon:'🛏️'},{id:'3',name:'Não cumpriu a tarefa',points:-3,icon:'🌱'}],
- rewards: [{id:'1',name:'Passeio em família',cost:70,childIds:['1']}],
- history: [{id:'initial',childId:'1',description:'Saldo inicial de demonstração',points:75,actor:'Adulto de demonstração',date:'2026-01-01T12:00:00Z'}]
-};

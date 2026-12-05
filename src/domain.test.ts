@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { changeBalance, demo, progress, record, redeem, redeemFor } from './domain';
+import { changeBalance, progress, record, redeem, redeemFor } from './domain';
+import type { State } from './domain';
+const demo: State = {
+ children: [{id:'1',name:'Criança exemplo',avatar:'🦊',balance:75}],
+ behaviours: [{id:'1',name:'Leu durante 20 minutos',points:5,icon:'📚'},{id:'2',name:'Arrumou o quarto',points:10,icon:'🛏️'},{id:'3',name:'Não cumpriu a tarefa',points:-3,icon:'🌱'}],
+ rewards: [{id:'1',name:'Passeio em família',cost:70,childIds:['1']}],
+ history: [{id:'initial',childId:'1',description:'Saldo inicial de demonstração',points:75,actor:'Adulto de demonstração',date:'2026-01-01T12:00:00Z'}]
+};
+
 test('um resgate de 70 em 75 deixa 5 e atualiza o histórico e progresso', () => {
  const state = redeemFor(demo, '1', '1');
  assert.equal(state.children[0].balance, 5); assert.equal(state.history[0].points, -70); assert.equal(progress(5,70),7);
