@@ -2,11 +2,16 @@
   "expo": {
     "name": "Família em Pontos",
     "slug": "familia-em-pontos",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "scheme": "familiaempontos",
     "android": {
-      "package": "pt.exemplo.familiaempontos"
+      "package": "pt.exemplo.familiaempontos",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/app-icon.png",
+        "backgroundColor": "#faf4e1"
+      },
+      "versionCode": 2
     },
     "plugins": [
       "expo-secure-store",
@@ -17,6 +22,7 @@
         "projectId": "c9f2577e-4696-440b-9bb2-15ae64deb49c"
       }
     },
-    "owner": "fafrancisco"
+    "owner": "fafrancisco",
+    "icon": "./assets/app-icon.png"
   }
 }

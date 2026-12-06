@@ -17,7 +17,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       ? {
           enabled: true,
           url: `https://u.expo.dev/${projectId}`,
-          requestHeaders: { 'expo-channel-name': 'preview' },
+          requestHeaders: { 'expo-channel-name': 'production' },
           checkAutomatically: 'ON_LOAD',
           fallbackToCacheTimeout: 5000,
         }
