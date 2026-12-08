@@ -20,6 +20,7 @@ export const behaviourIconGroups = [
  { title: 'Atividades e conquistas', icons: [
   { value: '⭐', label: 'Estrela' }, { value: '🌱', label: 'Crescimento' },
   { value: '⚽', label: 'Futebol' }, { value: '🏃', label: 'Corrida' },
+  { value: '🛼', label: 'Patins' },
   { value: '🚲', label: 'Bicicleta' }, { value: '🎯', label: 'Objetivo' },
   { value: '🏆', label: 'Troféu' }, { value: '🎮', label: 'Jogos' },
  ] },
